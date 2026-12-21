@@ -15,7 +15,9 @@ from PIL import Image
 
 
 app = Flask(__name__)
-app.secret_key = 'your_secret_key_here'
+app.secret_key = os.environ.get("SECRET_KEY")
+if not app.secret_key:
+    raise RuntimeError("Set SECRET_KEY to a strong, private value before starting DigitalTicket.")
 
 # Connect to MongoDB
 client = MongoClient("mongodb://localhost:27017/")
