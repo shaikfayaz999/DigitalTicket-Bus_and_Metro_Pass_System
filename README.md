@@ -230,7 +230,7 @@ source venv/bin/activate
 ### Step 3: Install Required Dependencies
 
 ```bash
-pip install flask pymongo bcrypt qrcode pillow
+pip install -r requirements.txt
 ```
 
 ### Step 4: Configure MongoDB
@@ -258,7 +258,21 @@ For fare management, initial fare records must be added to the `fare_prices` col
 - `quarterly`
 - `half_yearly`
 
-### Step 5: Run the Application
+### Step 5: Set the session key and run the application
+
+Set a private key in the terminal that launches Flask. For local development, generate a fresh key with Python:
+
+```bash
+export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
+```
+
+In Windows PowerShell:
+
+```powershell
+$env:SECRET_KEY = python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+For deployment, store a persistent key in the hosting provider's secret settings. If you deployed with the former hardcoded key, replace it before serving traffic; existing signed-in sessions will be reset.
 
 ```bash
 python app.py
